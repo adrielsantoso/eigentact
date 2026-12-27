@@ -24,6 +24,10 @@ class TestSolve(unittest.TestCase):
     def test_pad(self):
         self.check(stiffness(), [1, 2, 3, 4, 5, 6, 7])
 
+    def test_value_error(self):
+        with self.assertRaises(ValueError):
+            solve([[1, 2], [3, 6]], [0, 0])
+
 
 class TestDet(unittest.TestCase):
     def test_matches_hand_calculation(self):

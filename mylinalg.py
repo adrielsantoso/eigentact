@@ -35,8 +35,11 @@ def solve(a, b):
     u = [Fraction(0)] * n
 
     for i in reversed(range(n)):
-        known = sum(a[i][j] * u[j] for j in range(i + 1, n))
-        u[i] = (b[i] - known) / a[i][i]
+        if a[i][i] == 0:
+            raise ValueError("The determinant of the matrix is zero.")
+        else:
+            known = sum(a[i][j] * u[j] for j in range(i + 1, n))
+            u[i] = (b[i] - known) / a[i][i]
 
     return u
 

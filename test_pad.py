@@ -1,6 +1,6 @@
 import unittest
 
-from pad import SPRINGS, stiffness
+from pad import SPRINGS, stiffness, press
 
 
 K = stiffness()
@@ -28,3 +28,12 @@ class TestStiffness(unittest.TestCase):
             [-1, 0, 0, 0, -1, 4, -1],
             [-1, -1, 0, 0, 0, -1, 4],
         ])
+
+    def test_press_adds_to_one(self):
+        for i in range(7):
+            self.assertEqual(sum(press(i)), 1)
+
+    def test_press_ij_equals_ji(self):
+        for i in range(7):
+            for j in range(7):
+                self.assertEqual(press(i)[j], press(j)[i])
