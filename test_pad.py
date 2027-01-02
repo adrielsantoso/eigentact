@@ -1,9 +1,12 @@
 import unittest
+from fractions import Fraction
 
-from pad import SPRINGS, stiffness, press
+from mylinalg import multiply
+from pad import SPRINGS, press, receptors, stiffness
 
 
 K = stiffness()
+
 
 class TestStiffness(unittest.TestCase):
     def test_spring_count(self):
@@ -37,3 +40,10 @@ class TestStiffness(unittest.TestCase):
         for i in range(7):
             for j in range(7):
                 self.assertEqual(press(i)[j], press(j)[i])
+
+
+class TestReceptors(unittest.TestCase):
+    def test_centre_press_readings(self):
+        u = [[x] for x in press(0)]
+        readings = multiply(receptors([1, 3, 5]), u)
+        self.assertEqual(readings, [[Fraction(1, 8)]] * 3)
